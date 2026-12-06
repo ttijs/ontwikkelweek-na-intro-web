@@ -34,7 +34,13 @@
 
 ## Uitwerkingen
 
+Een **complete voorbeeldwebshop** met alle challenges erin staat in de map `voorbeeld-sneakerspot` in de GitHub-repo (PHP + MySQL, met `database.sql`). In `css/style.css` staat elke challenge in een eigen blok met het nummer erbij.
+
 Hieronder staan uitwerkingen van de challenges waar studenten het vaakst op vastlopen.
+
+### 4.1 – Let op bij fade-in
+
+Gebruik `animation-fill-mode: backwards`, niet `both` of `forwards`. Met `both` blijft na de animatie `transform: translateY(0)` vastgehouden, en dat wint van `.product:hover`: het zweven uit 2.1 werkt dan niet meer. Dit is een mooie vraag voor studenten die beide challenges gedaan hebben.
 
 ### 2.3 – Vulknop
 

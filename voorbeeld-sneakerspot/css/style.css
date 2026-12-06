@@ -1,0 +1,1304 @@
+/* =========================================================
+   SneakerSpot – voorbeelduitwerking CSS Challenges
+   Elke challenge staat in een eigen blok met het nummer erbij.
+   Zoek met Ctrl+F op bijvoorbeeld "4.2" om een challenge te vinden.
+   ========================================================= */
+
+
+/* === Challenge 3.1 – Kleurenpalet in variabelen === */
+:root {
+    --hoofdkleur: #d9480f;
+    --hoofdkleur-donker: #b33c0c;
+    --accent: #ffd60a;
+    --achtergrond: #f4f4f4;
+    --kaart: #ffffff;
+    --tekst: #333333;
+    --tekst-licht: #777777;
+    --rand: #dddddd;
+    --header: #111111;
+    --goed: #2b9348;
+    --fout: #d62828;
+
+    /* === Challenge 3.2 – Lettertypes in variabelen === */
+    --font-kop: "Bungee", Arial, sans-serif;
+    --font-tekst: "Nunito", Arial, sans-serif;
+}
+
+
+/* === Challenge 3.4 – Dark mode: alleen de variabelen veranderen === */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --achtergrond: #121212;
+        --kaart: #1e1e1e;
+        --tekst: #eeeeee;
+        --tekst-licht: #aaaaaa;
+        --rand: #3a3a3a;
+        --header: #000000;
+    }
+}
+
+
+/* === Basis uit workshop 4 t/m 6, nu met variabelen === */
+
+/* Alle blokken: padding telt mee in de breedte */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-tekst);
+    color: var(--tekst);
+    margin: 0;
+    background-color: var(--achtergrond);
+}
+
+/* Koppen in het lettertype van SneakerSpot */
+h1,
+h2 {
+    font-family: var(--font-kop);
+    font-weight: normal;
+}
+
+h3 {
+    font-size: 18px;
+}
+
+a {
+    color: var(--hoofdkleur);
+}
+
+/* === Challenge 5.3 – Container groeit mee, maar wordt nooit breder dan 960px === */
+#container {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+#content {
+    background-color: var(--kaart);
+    padding: 20px;
+}
+
+#footer {
+    background-color: #333333;
+    color: #ffffff;
+    padding: 20px;
+    text-align: center;
+}
+
+
+/* === Challenge 3.3 – Header met een gradient === */
+#header {
+    background: linear-gradient(135deg, var(--header), var(--hoofdkleur-donker));
+    color: #ffffff;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#header h1 a {
+    text-decoration: none;
+}
+
+/* Tekst met een gradient die beweegt */
+.gradient-tekst {
+    background: linear-gradient(90deg, var(--accent), var(--hoofdkleur), var(--accent));
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradient-schuiven 4s linear infinite;
+}
+
+@keyframes gradient-schuiven {
+    to {
+        background-position: 200% 0;
+    }
+}
+
+
+/* === Menu: naast elkaar, zonder bolletjes (workshop 6) === */
+#menu {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    list-style: none;
+}
+
+/* === Challenge 2.4 – Menu met een streep die groeit === */
+#menu a {
+    color: #ffffff;
+    text-decoration: none;
+    padding-bottom: 4px;
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-repeat: no-repeat;
+    background-position: left bottom;   /* groeit van links */
+    background-size: 0% 2px;            /* streep: 0% breed, 2px hoog */
+    transition: background-size 0.3s;
+}
+
+#menu a:hover {
+    background-size: 100% 2px;
+}
+
+/* === Challenge 6.1 – Iconen voor de menu-items met ::before === */
+#menu li:nth-child(1) a::before {
+    content: "👟 ";
+}
+
+#menu li:nth-child(2) a::before {
+    content: "🎨 ";
+}
+
+#menu li:nth-child(3) a::before {
+    content: "🎮 ";
+}
+
+
+/* === Challenge 4.4 – Wiebelende winkelwagen === */
+.winkelwagen a {
+    position: relative;        /* het bolletje staat hier tegenaan */
+    display: inline-block;     /* nodig voor transform */
+    font-size: 24px;
+    background-image: none;    /* geen streep onder de winkelwagen */
+    animation: wiebelen 3s ease-in-out infinite;
+}
+
+.aantal {
+    position: absolute;
+    top: -6px;
+    right: -12px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--hoofdkleur);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Wiebelt in de eerste 20%, daarna stil */
+@keyframes wiebelen {
+    0%   { transform: rotate(0); }
+    5%   { transform: rotate(15deg); }
+    10%  { transform: rotate(-15deg); }
+    15%  { transform: rotate(10deg); }
+    20%  { transform: rotate(0); }
+    100% { transform: rotate(0); }
+}
+
+
+/* === Challenge 5.4 – Hamburgermenu (op een groot scherm verstopt) === */
+#menu-knop {
+    display: none;   /* het vinkje zie je nooit, je klikt op het label */
+}
+
+.hamburger {
+    display: none;
+    font-size: 32px;
+    cursor: pointer;
+    color: #ffffff;
+}
+
+/* Het icoon komt uit ::after, zodat het kan veranderen */
+.hamburger::after {
+    content: "☰";
+}
+
+/* Menu open? Dan wordt het een kruisje */
+#menu-knop:checked + .hamburger::after {
+    content: "✕";
+}
+
+
+/* === Challenge 4.3 – Lopende bannertekst === */
+.banner {
+    background-color: #111111;
+    color: #ffffff;
+    overflow: hidden;   /* tekst buiten de banner zie je niet */
+}
+
+.banner p {
+    display: inline-block;
+    white-space: nowrap;   /* alles op één regel */
+    margin: 8px 0;
+    animation: lopen 18s linear infinite;
+}
+
+/* Muis erop? Dan stopt de tekst */
+.banner:hover p {
+    animation-play-state: paused;
+}
+
+@keyframes lopen {
+    from { transform: translateX(100vw); }
+    to   { transform: translateX(-100%); }
+}
+
+
+/* === Challenge 6.1 – Streepje onder elke h2 met ::after === */
+h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: var(--hoofdkleur);
+    margin-top: 8px;
+}
+
+/* === Challenge 6.1 – Pijl voor de terug-link === */
+.terug {
+    color: var(--tekst-licht);
+    text-decoration: none;
+}
+
+.terug::before {
+    content: "← ";
+}
+
+.terug:hover {
+    color: var(--hoofdkleur);
+}
+
+
+/* === Melding (bijv. bij een onbekend id) === */
+.melding {
+    padding: 20px;
+    border-left: 5px solid var(--hoofdkleur);
+    background-color: var(--achtergrond);
+}
+
+
+/* === Challenge 8.4 – Filterknoppen als pillen === */
+.filters {
+    display: flex;
+    flex-wrap: wrap;   /* op een telefoon door naar de volgende rij */
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter {
+    padding: 6px 16px;
+    border: 2px solid var(--hoofdkleur);
+    border-radius: 999px;
+    color: var(--hoofdkleur);
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.filter:hover,
+.filter.actief {
+    background-color: var(--hoofdkleur);
+    color: #ffffff;
+}
+
+
+/* === Challenge 5.1 – Productkaarten met Grid ===
+   auto-fill: zoveel kolommen als er passen.
+   minmax(220px, 1fr): een kaart is minstens 220px en groeit mee. */
+.producten {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.product {
+    position: relative;   /* voor de badges en de UITVERKOCHT-band */
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--rand);
+    border-radius: 12px;
+    padding: 15px;
+    background-color: var(--kaart);
+
+    /* Challenge 2.1 – zweven bij hover */
+    transition: transform 0.3s, box-shadow 0.3s;
+
+    /* Challenge 4.1 – fade-in bij het laden.
+       "backwards" en niet "both": anders blijft de animatie de transform
+       vasthouden en werkt het zweven van 2.1 niet meer. */
+    animation: verschijnen 0.6s ease-out backwards;
+}
+
+.product h3 {
+    margin: 12px 0 6px;
+}
+
+/* De knop zakt naar de onderkant van de kaart */
+.product .knop {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+/* === Challenge 2.1 – Zwevende kaarten === */
+.product:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* === Challenge 4.1 – Kaarten komen één voor één binnen === */
+@keyframes verschijnen {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.product:nth-child(2) { animation-delay: 0.1s; }
+.product:nth-child(3) { animation-delay: 0.2s; }
+.product:nth-child(4) { animation-delay: 0.3s; }
+.product:nth-child(5) { animation-delay: 0.4s; }
+.product:nth-child(6) { animation-delay: 0.5s; }
+.product:nth-child(7) { animation-delay: 0.6s; }
+.product:nth-child(8) { animation-delay: 0.7s; }
+
+
+/* === Challenge 2.2 – Inzoomende foto === */
+.foto {
+    overflow: hidden;   /* de foto mag niet buiten zijn vak komen */
+    border-radius: 8px;
+}
+
+.foto img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.product:hover .foto img {
+    transform: scale(1.1);
+}
+
+
+/* === Challenge 5.2 – Uitgelicht product: 2 kolommen breed, 2 rijen hoog === */
+.uitgelicht {
+    grid-column: span 2;
+    grid-row: span 2;
+    border: 3px solid var(--accent);
+}
+
+.uitgelicht .foto img {
+    height: 480px;
+}
+
+.uitgelicht h3 {
+    font-size: 26px;
+}
+
+
+/* === Challenge 4.2 – Badges ===
+   In de challenge staat .badge zelf op position: absolute.
+   Omdat een product hier meerdere badges kan hebben (topper, sale, nieuw),
+   staan ze in een .badges-blok dat absolute is, met de badges onder elkaar. */
+.badges {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.badge {
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 13px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
+/* SALE: schuin als een sticker en pulserend */
+.sale {
+    background-color: #e63946;
+    animation: pulseren 1.2s ease-in-out infinite;
+}
+
+/* De rotate staat in elke stap, anders verdwijnt hij tijdens de animatie */
+@keyframes pulseren {
+    0%, 100% { transform: rotate(-10deg) scale(1); }
+    50%      { transform: rotate(-10deg) scale(1.15); }
+}
+
+/* Challenge 5.2 – label voor het uitgelichte product */
+.topper {
+    background-color: var(--accent);
+    color: #111111;
+}
+
+
+/* === Challenge 8.2 – Badge NIEUW met een glimmende streep === */
+.nieuw {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--goed);
+}
+
+.nieuw::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+    transform: skewX(-20deg);
+    animation: glimmen 2s ease-in-out infinite;
+}
+
+@keyframes glimmen {
+    0%        { left: -60%; }
+    60%, 100% { left: 130%; }
+}
+
+
+/* === Challenge 8.1 – Uitverkocht === */
+.uitverkocht .foto img {
+    filter: grayscale(100%);
+    opacity: 0.6;
+}
+
+/* Schuine rode band over de foto (alleen op de kaarten) */
+.product.uitverkocht::after {
+    content: "Uitverkocht";
+    position: absolute;
+    top: 100px;
+    left: -10px;
+    right: -10px;
+    padding: 6px;
+    background-color: var(--fout);
+    color: #ffffff;
+    font-weight: bold;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transform: rotate(-8deg);
+}
+
+/* Geen zweef- en zoomeffect voor uitverkochte producten */
+.uitverkocht:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.uitverkocht:hover .foto img {
+    transform: none;
+}
+
+.helaas {
+    color: var(--tekst-licht);
+    font-weight: bold;
+    font-size: 18px;
+}
+
+
+/* === Challenge 8.3 – Sterren-beoordeling === */
+.beoordeling {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--tekst-licht);
+    font-size: 14px;
+}
+
+/* De grijze sterren */
+.sterren {
+    position: relative;
+    display: inline-block;
+    color: #cccccc;
+    font-size: 20px;
+    line-height: 1;
+}
+
+/* De gele sterren liggen erover; de breedte komt uit PHP */
+.sterren-vol {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: #f5b301;
+    overflow: hidden;
+    white-space: nowrap;
+    animation: vollopen 1s ease-out 0.5s backwards;
+}
+
+/* Alleen "from": de eindbreedte is de breedte uit het style-attribuut */
+@keyframes vollopen {
+    from {
+        width: 0;
+    }
+}
+
+
+/* === Prijs (workshop 4) === */
+.prijs {
+    color: var(--hoofdkleur);
+    font-weight: bold;
+    font-size: 20px;
+    margin: 8px 0;
+}
+
+
+/* === Challenge 6.4 – Tooltip bij de prijs ===
+   Alleen voor prijzen MET een data-tip, anders zie je een leeg ballonnetje. */
+.prijs[data-tip] {
+    position: relative;
+    display: inline-block;
+    cursor: help;
+}
+
+/* Het ballonnetje */
+.prijs[data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #222222;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: normal;
+    padding: 6px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+/* Het driehoekje: een vak van 0 x 0 met alleen een gekleurde bovenrand */
+.prijs[data-tip]::before {
+    content: "";
+    position: absolute;
+    bottom: calc(120% - 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #222222;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.prijs[data-tip]:hover::after,
+.prijs[data-tip]:hover::before {
+    opacity: 1;
+}
+
+
+/* === Challenge 2.3 – Knoppen met karakter === */
+.knop {
+    display: inline-block;
+    background-color: var(--hoofdkleur);
+    color: #ffffff;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.15s, box-shadow 0.3s;
+}
+
+.knop:hover {
+    background-color: var(--hoofdkleur-donker);
+}
+
+/* 1. De duwknop: omhoog bij hover, omlaag bij klikken */
+.knop-duw {
+    box-shadow: 0 4px 0 var(--hoofdkleur-donker);
+}
+
+.knop-duw:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--hoofdkleur-donker);
+}
+
+.knop-duw:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--hoofdkleur-donker);
+}
+
+/* 2. De vulknop: kleur loopt er van links naar rechts in */
+.knop-vul {
+    background: linear-gradient(to right, var(--hoofdkleur) 50%, transparent 50%);
+    background-size: 200% 100%;
+    background-position: right;
+    color: var(--hoofdkleur);
+    border: 2px solid var(--hoofdkleur);
+    transition: background-position 0.4s, color 0.4s;
+}
+
+.knop-vul:hover {
+    background-color: transparent;   /* anders wint de kleur van .knop:hover */
+    background-position: left;
+    color: #ffffff;
+}
+
+/* 3. De pijlknop: de pijl schuift naar rechts */
+.knop-pijl span {
+    display: inline-block;   /* een span is inline, dan werkt transform niet */
+    transition: transform 0.3s;
+}
+
+.knop-pijl:hover span {
+    transform: translateX(6px);
+}
+
+/* 4. De gloeiknop: een gloed in je eigen kleur */
+.knop-gloei:hover {
+    box-shadow: 0 0 20px var(--hoofdkleur);
+}
+
+.knoppen-rij {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+
+/* === Detailpagina: foto naast de tekst (workshop 6) === */
+.detail {
+    display: flex;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.detail .foto {
+    width: 450px;
+    flex-shrink: 0;   /* de foto wordt niet smaller gedrukt */
+}
+
+.detail .foto img {
+    height: 340px;
+}
+
+.detail h2 {
+    margin-top: 10px;
+}
+
+.categorie {
+    display: inline-block;
+    background-color: var(--achtergrond);
+    color: var(--tekst-licht);
+    border-radius: 999px;
+    padding: 2px 12px;
+    font-size: 14px;
+}
+
+.voorraad {
+    color: var(--goed);
+    font-weight: bold;
+}
+
+
+/* === Bestellen: welk product bestel je? === */
+.bestelt {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid var(--rand);
+    border-radius: 12px;
+    max-width: 500px;
+}
+
+.bestelt img {
+    width: 120px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.bestelt p,
+.bestelt h3 {
+    margin: 2px 0;
+}
+
+
+/* === Challenge 6.2 – Een formulier dat meedenkt === */
+.formulier {
+    max-width: 500px;
+}
+
+.veld {
+    margin-bottom: 15px;
+}
+
+.veld label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.veld input,
+.veld select,
+.veld textarea {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid var(--rand);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    background-color: var(--kaart);
+    color: var(--tekst);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* In een veld klikken: rand in de hoofdkleur en een zachte gloed */
+.veld input:focus,
+.veld select:focus,
+.veld textarea:focus {
+    outline: none;
+    border-color: var(--hoofdkleur);
+    box-shadow: 0 0 0 4px rgba(217, 72, 15, 0.25);
+}
+
+/* Groen of rood, maar pas als er iets is ingevuld.
+   [placeholder]: alleen velden met een placeholder, dus niet de vinkjes. */
+.veld input[placeholder]:not(:placeholder-shown):valid {
+    border-color: var(--goed);
+}
+
+.veld input[placeholder]:not(:placeholder-shown):invalid {
+    border-color: var(--fout);
+}
+
+
+/* === Challenge 6.3 – Eigen vinkje === */
+.vinkje,
+.schakelaar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.vinkje label,
+.schakelaar label {
+    display: inline;
+    font-weight: normal;
+    margin: 0;
+    cursor: pointer;
+}
+
+.vinkje input[type="checkbox"] {
+    appearance: none;   /* standaard-uiterlijk weg */
+    -webkit-appearance: none;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    margin: 0;
+    border: 2px solid var(--hoofdkleur);
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-grid;
+    place-content: center;   /* het vinkje precies in het midden */
+}
+
+.vinkje input[type="checkbox"]:checked {
+    background-color: var(--hoofdkleur);
+}
+
+.vinkje input[type="checkbox"]:checked::after {
+    content: "✔";
+    color: #ffffff;
+    font-size: 14px;
+    animation: ploppen 0.2s ease-out;
+}
+
+@keyframes ploppen {
+    from { transform: scale(0); }
+    to   { transform: scale(1); }
+}
+
+/* === Challenge 6.3 extra – Schuifschakelaar === */
+.schakelaar input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;   /* het rondje staat hier tegenaan */
+    flex-shrink: 0;
+    width: 48px;
+    height: 26px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 999px;
+    background-color: #cccccc;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+/* Het witte rondje */
+.schakelaar input[type="checkbox"]::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    transition: left 0.3s;
+}
+
+.schakelaar input[type="checkbox"]:checked {
+    background-color: var(--goed);
+}
+
+.schakelaar input[type="checkbox"]:checked::after {
+    left: 25px;
+}
+
+
+/* === Bedankpagina === */
+.bedankt {
+    text-align: center;
+    padding: 40px 20px;
+    animation: verschijnen 0.8s ease-out backwards;
+}
+
+.bedankt h2::after {
+    margin: 8px auto 0;   /* streepje onder de kop ook in het midden */
+}
+
+.groot-icoon {
+    font-size: 64px;
+    margin: 0;
+}
+
+
+/* === Challenge 4.5 – Confetti ===
+   De plek, kleur, snelheid en wachttijd van elke snipper komen uit PHP. */
+.confetti {
+    position: fixed;
+    inset: 0;               /* over de hele pagina */
+    pointer-events: none;   /* klikken gaat er dwars doorheen */
+    overflow: hidden;
+    z-index: 10;
+}
+
+.confetti span {
+    position: absolute;
+    top: -20px;
+    width: 10px;
+    height: 20px;
+    animation: vallen 3s linear 3;   /* 3 keer vallen, dan is het feest voorbij */
+}
+
+@keyframes vallen {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+
+
+/* === Challenge 2.5 – Flipkaart === */
+.flip-rij {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.flip {
+    width: 270px;
+    height: 320px;
+    perspective: 1000px;   /* diepte, zodat het draaien 3D lijkt */
+}
+
+.flip-binnen {
+    position: relative;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+}
+
+.flip:hover .flip-binnen {
+    transform: rotateY(180deg);
+}
+
+/* Voor- en achterkant liggen precies op elkaar */
+.voorkant,
+.achterkant {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border: 1px solid var(--rand);
+    border-radius: 12px;
+    padding: 15px;
+    background-color: var(--kaart);
+}
+
+.voorkant img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* De achterkant ligt al omgedraaid klaar */
+.achterkant {
+    transform: rotateY(180deg);
+    background-color: var(--header);
+    color: #ffffff;
+}
+
+.achterkant h3 {
+    margin-top: 0;
+}
+
+
+/* === Challenge 3.5 – Glas-effect === */
+.glas-vak {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 40px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb);
+    margin-bottom: 20px;
+}
+
+/* Gekleurde bollen achter het glas */
+.bol {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.bol-1 {
+    width: 180px;
+    height: 180px;
+    top: -40px;
+    left: 120px;
+    background-color: #5f27cd;
+}
+
+.bol-2 {
+    width: 140px;
+    height: 140px;
+    bottom: -30px;
+    right: 140px;
+    background-color: #ff9ff3;
+}
+
+.glas-kaart {
+    position: relative;   /* boven de bollen */
+    width: 260px;
+    padding: 20px;
+    border-radius: 16px;
+    color: #1a1a1a;
+    background-color: rgba(255, 255, 255, 0.35);  /* wit, 35% zichtbaar */
+    backdrop-filter: blur(10px);                  /* wat erachter zit wordt wazig */
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+
+/* === Challenge 7.1 – Kraskaart === */
+.kraskaart {
+    position: relative;
+    width: 300px;
+    height: 120px;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: var(--accent);
+    margin-bottom: 30px;
+}
+
+.code {
+    margin: 0;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: #111111;
+}
+
+.kraslaag {
+    position: absolute;
+    inset: 0;   /* precies over de code heen */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #bbbbbb, #eeeeee, #999999);
+    color: #555555;
+    font-weight: bold;
+    cursor: crosshair;
+    transition: opacity 0.5s 999s;   /* terug: pas na 999 seconden */
+}
+
+.kraskaart:hover .kraslaag {
+    opacity: 0;
+    transition: opacity 2s;   /* heen: in 2 seconden */
+}
+
+
+/* === Challenge 7.2 – Vang de sneaker === */
+.vangspel input {
+    display: none;
+}
+
+/* De niveau-labels als filterpillen */
+.vangspel label {
+    display: inline-block;
+    padding: 6px 16px;
+    margin-bottom: 10px;
+    border: 2px solid var(--hoofdkleur);
+    border-radius: 999px;
+    color: var(--hoofdkleur);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.vangspel input:checked + label {
+    background-color: var(--hoofdkleur);
+    color: #ffffff;
+}
+
+.speelveld {
+    position: relative;
+    height: 300px;
+    border: 3px dashed var(--rand);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.vangmij {
+    position: absolute;
+    font-size: 40px;
+    text-decoration: none;
+    animation: rondvliegen 6s ease-in-out infinite;
+    transition: transform 0.2s;
+}
+
+/* Gemeen: bij hover wordt hij kleiner */
+.vangmij:hover {
+    transform: scale(0.6);
+}
+
+/* Moeilijkheid: de radiobutton bepaalt de snelheid */
+#normaal:checked ~ .speelveld .vangmij {
+    animation-duration: 3s;
+}
+
+#moeilijk:checked ~ .speelveld .vangmij {
+    animation-duration: 1.5s;
+}
+
+@keyframes rondvliegen {
+    0%   { top: 10%; left: 5%; }
+    20%  { top: 70%; left: 30%; }
+    40%  { top: 15%; left: 60%; }
+    60%  { top: 75%; left: 88%; }
+    80%  { top: 40%; left: 15%; }
+    100% { top: 10%; left: 5%; }
+}
+
+/* Gewonnen-scherm: alleen zichtbaar als #gewonnen in de adresbalk staat */
+#gewonnen {
+    display: none;
+}
+
+#gewonnen:target {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.gewonnen-kaart {
+    background-color: var(--kaart);
+    padding: 30px 40px;
+    border-radius: 16px;
+    text-align: center;
+    animation: inzoomen 0.5s ease-out;
+}
+
+.gewonnen-kaart h2::after {
+    margin: 8px auto 0;
+}
+
+@keyframes inzoomen {
+    from {
+        transform: scale(0) rotate(-20deg);
+    }
+    to {
+        transform: scale(1) rotate(0);
+    }
+}
+
+
+/* === Challenge 7.3 – Lichtschakelaar-puzzel === */
+.puzzel {
+    display: grid;
+    grid-template-columns: repeat(3, 60px);
+    gap: 10px;
+    counter-reset: lampjes;   /* teller op 0 */
+    margin-bottom: 20px;
+}
+
+/* Niet display: none, anders telt de counter niet mee! */
+.puzzel input {
+    position: absolute;
+    opacity: 0;
+}
+
+.puzzel input:checked {
+    counter-increment: lampjes;   /* +1 voor elk lampje dat aan is */
+}
+
+.puzzel label {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #444444;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+/* + betekent: het label dat direct na een aangevinkte checkbox komt */
+.puzzel input:checked + label {
+    background-color: var(--accent);
+    box-shadow: 0 0 20px var(--accent);
+}
+
+.score,
+.gewonnen {
+    grid-column: 1 / -1;   /* de hele breedte onder het raster */
+    white-space: nowrap;
+}
+
+.score::after {
+    content: "Lampjes aan: " counter(lampjes) " / 9";
+    font-weight: bold;
+}
+
+.gewonnen {
+    display: none;
+    color: var(--goed);
+    font-weight: bold;
+}
+
+#l1:checked ~ #l2:checked ~ #l3:checked ~ #l4:checked ~ #l5:checked ~
+#l6:checked ~ #l7:checked ~ #l8:checked ~ #l9:checked ~ .gewonnen {
+    display: block;
+}
+
+/* Waarom kan "Lights Out" (buren gaan ook om) niet met alleen CSS?
+   Een klik verandert maar één checkbox, en CSS kan alleen elementen
+   selecteren die NA dat element komen. Een lampje kan dus nooit zijn
+   buren laten omschakelen. Daar heb je JavaScript voor nodig. */
+
+
+/* === Challenge 5.3 en 5.4 – Op een smal scherm (telefoon) === */
+@media (max-width: 700px) {
+    #header {
+        flex-wrap: wrap;
+        padding: 10px 20px;
+    }
+
+    #header h1 {
+        font-size: 24px;
+        margin: 8px 0;
+    }
+
+    /* Hamburger zichtbaar */
+    .hamburger {
+        display: block;
+    }
+
+    /* Menu onder elkaar en dichtgeklapt */
+    #menu {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 0;
+        margin: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+    }
+
+    #menu li {
+        padding: 10px 0;
+    }
+
+    /* Vinkje aan? Dan schuift het menu open */
+    #menu-knop:checked ~ #menu {
+        max-height: 300px;
+    }
+
+    #content {
+        padding: 15px;
+    }
+
+    /* Uitgelicht product: op een telefoon gewoon één kolom */
+    .uitgelicht {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .uitgelicht .foto img {
+        height: 240px;
+    }
+
+    /* Detailpagina: foto boven de tekst */
+    .detail {
+        flex-direction: column;
+    }
+
+    .detail .foto {
+        width: 100%;
+    }
+
+    .detail .foto img {
+        height: 260px;
+    }
+
+    .flip {
+        width: 100%;
+    }
+
+    .kraskaart {
+        width: 100%;
+    }
+
+    .prijs[data-tip]::after {
+        white-space: normal;
+        width: 200px;
+    }
+}
+
+
+/* === Challenge 4.5 – Netjes doen: geen beweging voor wie dat niet wil === */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

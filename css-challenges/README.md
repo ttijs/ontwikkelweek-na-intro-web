@@ -9,6 +9,7 @@ Lessenserie van ± 14 uur met CSS-challenges (en een paar PHP/MySQL-challenges) 
 | `00 Overzicht – Pimp je webshop.md` | Startpagina: uitleg, XP-systeem, rangen en XP-tracker |
 | `01` t/m `08` | De 8 levels met challenges |
 | `09 Eindbaas – De Webshop Makeover Show.md` | Afsluiting: presentatie, prijzen en reflectie |
+| `XP-tracker – Pimp je webshop.pdf` | XP-tracker op één A4 om te printen (bron: `xp-tracker.html`) |
 | `10 Docentenhandleiding.md` | Planning, differentiatie, uitwerkingen en aftekenen (niet voor studenten) |
 
 ## Importeren in Notion
@@ -20,3 +21,5 @@ Lessenserie van ± 14 uur met CSS-challenges (en een paar PHP/MySQL-challenges) 
 5. Verplaats de docentenhandleiding naar een plek die studenten niet zien.
 
 Tip: tabellen worden in Notion gewone tabellen, `- [ ]` wordt een to-do-lijst en codeblokken krijgen syntax highlighting.
+
+De complete voorbeelduitwerking (SneakerSpot met alle challenges) staat in de map `../voorbeeld-sneakerspot`.

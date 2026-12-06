@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8"><title>XP-tracker – Pimp je webshop</title>
+<style>
+@page { size: A4; margin: 12mm 12mm 10mm; }
+* { box-sizing: border-box; }
+body { font-family: "DejaVu Sans", Arial, sans-serif; color:#222; font-size: 8.8pt; margin:0; }
+.kop { display:flex; justify-content:space-between; align-items:flex-end; border-bottom: 3px solid #d9480f; padding-bottom:6px; }
+h1 { margin:0; font-size: 20pt; letter-spacing:.5px; }
+h1 span { color:#d9480f; }
+.sub { color:#666; font-size:9pt; margin-top:2px; }
+.velden { display:flex; gap:14px; margin:10px 0 8px; }
+.veld { flex:1; border-bottom:1px solid #999; padding-top:14px; font-size:8.5pt; color:#666; }
+table { width:100%; border-collapse:collapse; }
+td { padding:3.2px 6px; border-bottom:1px solid #e3e3e3; vertical-align:middle; }
+tr.lvl td { background:#111; color:#fff; font-weight:bold; padding:4px 6px; border:none; }
+tr.lvl td.r { color:#ffd60a; font-weight:normal; font-size:8.5pt; }
+.box { width:22px; font-size:13pt; color:#d9480f; text-align:center; padding:0; }
+.nr { width:34px; font-weight:bold; color:#d9480f; }
+.pep { width:70px; font-size:8pt; }
+.r { width:62px; text-align:right; white-space:nowrap; }
+.par { width:90px; border-left:1px dashed #ccc; }
+th { text-align:left; font-size:8pt; color:#666; font-weight:normal; padding:2px 6px; }
+.onder { display:flex; gap:14px; margin-top:10px; }
+.totaal { flex:1; border:2px solid #d9480f; border-radius:8px; padding:8px 12px; }
+.totaal b { font-size:11pt; }
+.lijn { display:inline-block; border-bottom:1px solid #999; width:70px; }
+.rangen { flex:1.3; border:1px solid #ccc; border-radius:8px; padding:6px 12px; font-size:8.5pt; }
+.rangen table td { border:none; padding:1.5px 4px; }
+.uitleg { font-size:8pt; color:#666; margin-top:6px; }
+.levels { column-count: 2; column-gap: 8mm; }
+table.level { break-inside: avoid; margin-bottom: 7px; }
+tr.lvl td { font-size: 9pt; }
+.par { width:44px !important; }
+.pep { width:58px !important; white-space:nowrap; }
+.r { width:44px !important; }
+.nr { width:28px !important; }
+.box { width:16px !important; }
+.par-uitleg { font-size:8pt; color:#666; margin:0 0 6px; }
+</style></head><body>
+<div class="kop"><div><h1>🎨 Pimp je <span>webshop</span></h1><div class="sub">XP-tracker · CSS Challenges</div></div>
+<div class="sub">🌶️ = 10 XP · 🌶️🌶️ = 20 XP · 🌶️🌶️🌶️ = 30 XP</div></div>
+<div class="velden"><div class="veld">Naam</div><div class="veld">Klas</div><div class="veld">Gamertag</div></div>
+<p class="par-uitleg">☐ Vink af wat je af hebt. De docent of een medestudent zet een paraaf in het lege vak.</p>
+<div class="levels">
+<table class="level"><tr class="lvl"><td colspan="4">Level 1 · 🕹️ Opwarmen met CSS-spelletjes</td><td class="r">max 70</td><td></td></tr>
+<tr><td class="box">☐</td><td class="nr">1.1</td><td>CSS Diner</td><td class="pep">🌶️</td><td class="r">10 XP</td><td class="par"></td></tr>
+<tr><td class="box">☐</td><td class="nr">1.2</td><td>Flexbox Defense</td><td class="pep">🌶️🌶️</td><td class="r">20 XP</td><td class="par"></td></tr>
+<tr><td class="box">☐</td><td class="nr">1.3</td><td>Grid Garden</td><td class="pep">🌶️🌶️</td><td class="r">20 XP</td><td class="par"></td></tr>
+<tr><td class="box">☐</td><td class="nr">1.4</td><td>Speedrun: kopieer de kaart</td><td class="pep">🌶️🌶️</td><td class="r">20 XP</td><td class="par"></td></tr>
+</table>
+<table class="level"><tr class="lvl"><td colspan="4">Level 2 · ✨ Hover en transitions</td><td class="r">max 80</td><td></td></tr>
+<tr><td class="box">☐</td><td class="nr">2.1</td><td>Zwevende kaarten</td><td class="pep">🌶️</td><td class="r">10 XP</td><td class="par"></td></tr>
+<tr><td class="box">☐</td><td class="nr">2.2</td><td>Zoom in op de foto</td><td class="pep">🌶️</td><td class="r">10 XP</td><td class="par"></td></tr>
+<tr><td class="box">☐</td><td class="nr">2.3</td><td>Een knop met karakter</td><td class="pep">🌶️🌶️</td><td class="r">20 XP</td><td class="par"></td></tr>
+<tr><td class="box">☐</td><td class="nr">2.4</td><td>Menu met schuivende streep</td><td class="pep">🌶️🌶️</td><td class="r">20 XP</td><td class="par"></td></tr>
+<tr><td class="box">☐</td><td class="nr">2.5</td><td>Draai de kaart om</td><td class="pep">🌶️🌶️🌶️</td><td class="r">20 XP</td><td class="par"></td></tr>
+</table>
+<table class="level"><tr class="lvl"><td colspan="4">Level 3 · 🌈 Kleur, lettertypes en dark mode</td><td class="r">max 80</td><td></td></tr>
+<tr><td class="box">☐</td><td class="nr">3.1</td><td>Je palet in variabelen</td><td class="pep">🌶️</td><td class="r">10 XP</td><td class="par"></td></tr>
+<tr><td class="box">☐</td><td class="nr">3.2</td><td>Een eigen lettertype</td><td class="pep">🌶️</td><td class="r">10 XP</td><td class="par"></td></tr>
+<tr><td class="box">☐</td><td class="nr">3.3</td><td>Gradient-header</td><td class="pep">🌶️🌶️</td><td class="r">20 XP</td><td class="par"></td></tr>
+<tr><td class="box">☐</td><td class="nr">3.4</td><td>Dark mode</td><td class="pep">🌶️🌶️</td><td class="r">20 XP</td><td class="par"></td></tr>
+<tr><td class="box">☐</td><td class="nr">3.5</td><td>Glas-effect</td><td class="pep">🌶️🌶️</td><td class="r">20 XP</td><td class="par"></td></tr>
+</table>
+<table class="level"><tr class="lvl"><td colspan="4">Level 4 · 🎬 Animaties met @keyframes</td><td class="r">max 100</td><td></td></tr>
+<tr><td class="box">☐</td><td class="nr">4.1</td><td>Fade-in bij het laden</td><td class="pep">🌶️</td><td class="r">10 XP</td><td class="par"></td></tr>
+<tr><td class="box">☐</td><td class="nr">4.2</td><td>Knipperende SALE-badge</td><td class="pep">🌶️🌶️</td><td class="r">20 XP</td><td class="par"></td></tr>
+<tr><td class="box">☐</td><td class="nr">4.3</td><td>Lopende bannertekst</td><td class="pep">🌶️🌶️</td><td class="r">20 XP</td><td class="par"></td></tr>
+<tr><td class="box">☐</td><td class="nr">4.4</td><td>Wiebelende winkelwagen</td><td class="pep">🌶️🌶️</td><td class="r">20 XP</td><td class="par"></td></tr>
+<tr><td class="box">☐</td><td class="nr">4.5</td><td>Feest op de bedankpagina</td><td class="pep">🌶️🌶️🌶️</td><td class="r">30 XP</td><td class="par"></td></tr>
+</table>
+<table class="level"><tr class="lvl"><td colspan="4">Level 5 · 📱 Grid en responsive</td><td class="r">max 80</td><td></td></tr>
+<tr><td class="box">☐</td><td class="nr">5.1</td><td>Productkaarten met Grid</td><td class="pep">🌶️</td><td class="r">10 XP</td><td class="par"></td></tr>
+<tr><td class="box">☐</td><td class="nr">5.2</td><td>Een uitgelicht product</td><td class="pep">🌶️🌶️</td><td class="r">20 XP</td><td class="par"></td></tr>
+<tr><td class="box">☐</td><td class="nr">5.3</td><td>Mobielvriendelijk met media queries</td><td class="pep">🌶️🌶️</td><td class="r">20 XP</td><td class="par"></td></tr>
+<tr><td class="box">☐</td><td class="nr">5.4</td><td>Hamburgermenu zonder JavaScript</td><td class="pep">🌶️🌶️🌶️</td><td class="r">30 XP</td><td class="par"></td></tr>
+</table>
+<table class="level"><tr class="lvl"><td colspan="4">Level 6 · 🧩 Pseudo-elementen en formulier</td><td class="r">max 80</td><td></td></tr>
+<tr><td class="box">☐</td><td class="nr">6.1</td><td>Iconen met ::before</td><td class="pep">🌶️</td><td class="r">10 XP</td><td class="par"></td></tr>
+<tr><td class="box">☐</td><td class="nr">6.2</td><td>Een formulier dat meedenkt</td><td class="pep">🌶️🌶️</td><td class="r">20 XP</td><td class="par"></td></tr>
+<tr><td class="box">☐</td><td class="nr">6.3</td><td>Je eigen vinkje</td><td class="pep">🌶️🌶️</td><td class="r">20 XP</td><td class="par"></td></tr>
+<tr><td class="box">☐</td><td class="nr">6.4</td><td>Tooltip bij de prijs</td><td class="pep">🌶️🌶️🌶️</td><td class="r">30 XP</td><td class="par"></td></tr>
+</table>
+<table class="level"><tr class="lvl"><td colspan="4">Level 7 · 🎮 Bouw je eigen CSS-spel</td><td class="r">max 70</td><td></td></tr>
+<tr><td class="box">☐</td><td class="nr">7.1</td><td>Kraskaart met kortingscode</td><td class="pep">🌶️🌶️</td><td class="r">20 XP</td><td class="par"></td></tr>
+<tr><td class="box">☐</td><td class="nr">7.2</td><td>Vang de sneaker</td><td class="pep">🌶️🌶️</td><td class="r">20 XP</td><td class="par"></td></tr>
+<tr><td class="box">☐</td><td class="nr">7.3</td><td>Lichtschakelaar-puzzel</td><td class="pep">🌶️🌶️🌶️</td><td class="r">30 XP</td><td class="par"></td></tr>
+</table>
+<table class="level"><tr class="lvl"><td colspan="4">Level 8 · 🐘 PHP + CSS: slimme webshop</td><td class="r">max 90</td><td></td></tr>
+<tr><td class="box">☐</td><td class="nr">8.1</td><td>Uitverkocht!</td><td class="pep">🌶️🌶️</td><td class="r">20 XP</td><td class="par"></td></tr>
+<tr><td class="box">☐</td><td class="nr">8.2</td><td>Nieuw binnen</td><td class="pep">🌶️🌶️</td><td class="r">20 XP</td><td class="par"></td></tr>
+<tr><td class="box">☐</td><td class="nr">8.3</td><td>Sterren-beoordeling</td><td class="pep">🌶️🌶️</td><td class="r">20 XP</td><td class="par"></td></tr>
+<tr><td class="box">☐</td><td class="nr">8.4</td><td>Filterknoppen met actieve knop</td><td class="pep">🌶️🌶️🌶️</td><td class="r">30 XP</td><td class="par"></td></tr>
+</table>
+<table class="level"><tr class="lvl"><td colspan="4">🏆 Eindbaas</td><td class="r">max 50</td><td></td></tr>
+<tr><td class="box">☐</td><td class="nr">🏆</td><td>De Webshop Makeover Show + reflectie</td><td class="pep">—</td><td class="r">50 XP</td><td class="par"></td></tr>
+</table>
+</div>
+<div class="onder">
+<div class="totaal"><b>Mijn totaal:</b> <span class="lijn"></span> / 700 XP<br><br><b>Mijn rang:</b> <span class="lijn" style="width:160px"></span>
+<div class="uitleg">Doe in elk level minstens de 🌶️-challenges. Laat een challenge aftekenen en commit hem op GitHub.</div></div>
+<div class="rangen"><b>Rangen</b><table>
+<tr><td>🥚 CSS Kuiken</td><td>0 – 149 XP</td></tr><tr><td>🐣 Selector Scout</td><td>150 – 299 XP</td></tr>
+<tr><td>🦊 Flexbox Vos</td><td>300 – 449 XP</td></tr><tr><td>🦉 Animatie Uil</td><td>450 – 599 XP</td></tr>
+<tr><td>🐉 CSS Draak</td><td>600+ XP</td></tr></table></div>
+</div></body></html>

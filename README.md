@@ -1,1 +1,12 @@
 # ontwikkelweek-na-intro-web
+
+Lessenserie **Pimp je webshop**: ± 14 uur CSS-challenges (en een paar PHP/MySQL-challenges) voor eerstejaars Software Developer (mbo 4), na de module Webdevelopment met de webshop SneakerSpot.
+
+| Map of bestand | Inhoud |
+| --- | --- |
+| `css-challenges/` | De lessenserie in Markdown (overzicht, 8 levels, eindbaas, docentenhandleiding) en de XP-tracker als PDF |
+| `pimp-je-webshop-notion.zip` | Alle pagina's in één zip, om te importeren in Notion (Import → Text & Markdown) |
+| `voorbeeld-sneakerspot/` | Voorbeelduitwerking: SneakerSpot met alle challenges erin (PHP + MySQL) |
+| `voorbeeld-sneakerspot.zip` | Dezelfde voorbeelduitwerking als zip |
+
+Zie `css-challenges/README.md` en `voorbeeld-sneakerspot/README.md` voor de details.
