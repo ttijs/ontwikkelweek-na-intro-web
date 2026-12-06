@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>Speedrun – challenge 1.4</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        /* De kaart: 300px breed, wit, ronde hoeken, zachte schaduw */
+        .kaart {
+            width: 300px;
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;   /* zodat de foto de ronde hoeken volgt */
+        }
+
+        /* Foto: hele breedte, 180px hoog, niet uitgerekt */
+        .kaart img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Naam in het midden, vet */
+        .kaart h3 {
+            text-align: center;
+            font-weight: bold;
+            margin: 15px 0 5px;
+        }
+
+        /* Prijs links, knop rechts */
+        .onderkant {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px 20px;
+        }
+
+        .prijs {
+            color: #d9480f;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        /* Ronde knop van 40 x 40 met de + precies in het midden */
+        .plus {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #d9480f;
+            color: #ffffff;
+            font-size: 24px;
+            text-decoration: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="kaart">
+        <img src="images/airmax90.jpg" alt="Nike Air Max 90">
+        <h3>Nike Air Max 90</h3>
+        <div class="onderkant">
+            <span class="prijs">&euro; 149,99</span>
+            <a href="#" class="plus">+</a>
+        </div>
+    </div>
+</body>
+</html>

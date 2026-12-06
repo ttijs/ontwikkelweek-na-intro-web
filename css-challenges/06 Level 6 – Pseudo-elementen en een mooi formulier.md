@@ -54,6 +54,7 @@ Je bestelformulier heeft al `required` en `type="email"`. De browser weet dus al
 ```
 
 - [ ] Dit werkt alleen voor velden **met** een `placeholder`. Geef al je tekstvelden er één (al is het maar een spatie: `placeholder=" "`).
+- [ ] Wordt je vinkje uit challenge 6.3 straks ook rood? Een checkbox heeft geen placeholder, dus `:not(:placeholder-shown)` is daar altijd waar. Maak je selector dan `.formulier input[placeholder]:not(:placeholder-shown):valid`: alleen velden mét een placeholder.
 - [ ] Maak de verzendknop net zo mooi als je knoppen uit level 2.
 
 > 🧠 `:not(...)` betekent *niet*. `:placeholder-shown` is waar als de placeholder nog zichtbaar is, dus als het veld leeg is. Samen: *als het veld niet leeg is*.

@@ -78,7 +78,7 @@ Nieuw in deze lessenserie:
 
 ## XP-tracker
 
-Vink af wat je gedaan hebt en tel je XP op.
+Vink af wat je gedaan hebt en tel je XP op. Werk je liever op papier? Print dan de **XP-tracker als PDF** (één A4) en laat de docent of een medestudent een paraaf zetten bij elke challenge.
 
 **Level 1 – Opwarmen**
 - [ ] 1.1 CSS Diner (10)

@@ -45,7 +45,7 @@ Een animatie maak je in twee delen.
 Als de pagina opent, komen de productkaarten één voor één omhoog-zweven en verschijnen ze.
 
 - [ ] Maak een `@keyframes verschijnen` die gaat van `opacity: 0; transform: translateY(30px);` naar `opacity: 1; transform: translateY(0);`.
-- [ ] Geef `.product` de animatie: `animation: verschijnen 0.6s ease-out both;`
+- [ ] Geef `.product` de animatie: `animation: verschijnen 0.6s ease-out backwards;`
 - [ ] Nu komen ze allemaal tegelijk. Laat ze **na elkaar** komen met `animation-delay` en `:nth-child`:
 
 ```css
@@ -54,7 +54,9 @@ Als de pagina opent, komen de productkaarten één voor één omhoog-zweven en v
 /* ...enzovoort */
 ```
 
-> 🧠 `both` zorgt dat de kaart al onzichtbaar is tijdens het wachten (de delay). Probeer het eens zonder: wat zie je?
+> 🧠 `backwards` zorgt dat de kaart al onzichtbaar is tijdens het wachten (de delay). Probeer het eens zonder: wat zie je?
+
+> ⚠️ Gebruik hier **niet** `forwards` of `both`. Die houden na de animatie de `transform` vast, en dan werkt het zweven uit challenge 2.1 niet meer.
 
 ---
 
