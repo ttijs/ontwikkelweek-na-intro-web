@@ -2,6 +2,12 @@
 
 > Deze pagina is voor docenten. Zet hem in Notion op een plek die studenten niet zien, of verwijder hem voor je de lessenserie deelt.
 
+## Presentatie
+
+Start dag 1 met de kick-off-presentatie: werkwijze, niveaus en XP, en de planning over 2,5 dag. Er staan ook "Vandaag"-slides in voor dag 2 en dag 3.
+
+📎 [Kick-off – Pimp je webshop.pptx](Kick-off-Pimp-je-webshop.pptx)
+
 ## In het kort
 
 - **Doelgroep:** eerstejaars Software Developer (mbo 4), direct na de module Webdevelopment (4 weken HTML, CSS, PHP, MySQL, eindproduct: eigen webshop in `mijn_webshop`).

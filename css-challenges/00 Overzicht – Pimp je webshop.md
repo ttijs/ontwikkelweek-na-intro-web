@@ -80,6 +80,8 @@ Nieuw in deze lessenserie:
 
 Vink af wat je gedaan hebt en tel je XP op. Werk je liever op papier? Print dan de **XP-tracker als PDF** (één A4) en laat de docent of een medestudent een paraaf zetten bij elke challenge.
 
+📎 [XP-tracker – Pimp je webshop.pdf](XP-tracker-Pimp-je-webshop.pdf)
+
 **Level 1 – Opwarmen**
 - [ ] 1.1 CSS Diner (10)
 - [ ] 1.2 Flexbox Defense (20)
